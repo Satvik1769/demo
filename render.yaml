@@ -1,0 +1,39 @@
+# Render blueprint: New > Blueprint, pick this repository.
+databases:
+  - name: tomato-db
+    plan: free
+    databaseName: tomato
+    user: tomato
+services:
+  - type: keyvalue
+    name: tomato-redis
+    plan: free
+    ipAllowList: []
+  - type: web
+    name: tomato-live
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: tomato-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: tomato-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: tomato-db, property: database }
+      - key: DATABASE_USER
+        fromDatabase: { name: tomato-db, property: user }
+      - key: DATABASE_PASSWORD
+        fromDatabase: { name: tomato-db, property: password }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: tomato-redis, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: EVAL_ENABLED
+        value: "true"
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: DATABASE_POOL_SIZE
+        value: "10"
+      - key: ANTHROPIC_API_KEY
+        sync: false
