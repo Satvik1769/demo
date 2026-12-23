@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Tomato Live
 
 Order dispatch and live tracking backend. Spring Boot (Java 17), Postgres, Redis. One deployable.
@@ -93,3 +94,6 @@ out through Redis pub/sub, so several app instances can run.
 - Item prices come from the client; there is no menu service.
 - The only live position is the latest one; no location history is kept.
 - The payment provider is mocked: there are no refunds, a payment on a cancelled order is only recorded.
+=======
+# demo
+>>>>>>> 1c31fdba5ab3ffa79d87c962a32b57af00fb0b38
