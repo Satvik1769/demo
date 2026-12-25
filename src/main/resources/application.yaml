@@ -1,0 +1,50 @@
+# Infrastructure only. Business behaviour (radius, timeouts, limits, texts) lives in the app_settings table.
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: native
+spring:
+  application:
+    name: tomato-live
+  threads:
+    virtual:
+      enabled: false
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:tomato}}
+    username: ${DATABASE_USER:tomato}
+    password: ${DATABASE_PASSWORD:tomato}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_SIZE:20}
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  task:
+    scheduling:
+      pool:
+        size: 4
+springdoc:
+  swagger-ui:
+    path: /docs
+tomato:
+  jwt:
+    secret: ${JWT_SECRET:}
+    ttl-hours: ${JWT_TTL_HOURS:24}
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:}
+  eval:
+    enabled: ${EVAL_ENABLED:false}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  dispatch:
+    enabled: ${DISPATCH_ENABLED:true}
+    workers: ${DISPATCH_WORKERS:4}
+    poll-ms: ${DISPATCH_POLL_MS:250}
+  settings:
+    cache-ms: ${SETTINGS_CACHE_MS:5000}
+  support:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${SUPPORT_MODEL:claude-opus-5-6}
+    timeout-seconds: ${SUPPORT_TIMEOUT_SECONDS:30}

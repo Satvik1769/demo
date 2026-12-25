@@ -1,0 +1,45 @@
+INSERT INTO order_transitions (from_status, to_status, role) VALUES
+ ('PLACED','ACCEPTED','RESTAURANT'), ('PLACED','ACCEPTED','ADMIN'),
+ ('ACCEPTED','READY','RESTAURANT'),  ('ACCEPTED','READY','ADMIN'),
+ ('READY','PICKED_UP','RIDER'),      ('READY','PICKED_UP','ADMIN'),
+ ('PICKED_UP','DELIVERED','RIDER'),  ('PICKED_UP','DELIVERED','ADMIN'),
+ ('PLACED','CANCELLED','CUSTOMER'),  ('PLACED','CANCELLED','RESTAURANT'),  ('PLACED','CANCELLED','ADMIN'),
+ ('ACCEPTED','CANCELLED','CUSTOMER'),('ACCEPTED','CANCELLED','RESTAURANT'),('ACCEPTED','CANCELLED','ADMIN'),
+ ('READY','CANCELLED','ADMIN');
+
+INSERT INTO app_settings (key, value, description) VALUES
+ ('dispatch.radius_m', '5000', 'Rider search radius around the restaurant'),
+ ('dispatch.offer_timeout_seconds', '30', 'Time a rider has to accept'),
+ ('dispatch.retry_seconds', '2', 'Delay before retrying an order with no eligible rider'),
+ ('dispatch.candidate_limit', '100', 'Nearest riders considered per attempt'),
+ ('dispatch.batch_radius_m', '1500', 'Orders whose pickups and drops are this close can share a rider'),
+ ('dispatch.surge_waiting_orders', '20', 'Queue depth that switches on surge mode'),
+ ('dispatch.surge_radius_multiplier', '2', 'Radius multiplier during surge'),
+ ('location.offline_after_seconds', '60', 'Silent riders are offline after this'),
+ ('eta.speed_kmph', '22', 'Average rider speed'),
+ ('eta.road_factor', '1.3', 'Road distance over straight line distance'),
+ ('eta.prep_seconds', '900', 'Typical kitchen time'),
+ ('eta.assign_seconds', '60', 'Typical time to get a rider assigned'),
+ ('delay.accept_seconds', '120', 'Restaurant should accept within this'),
+ ('delay.prep_seconds', '1200', 'Food should be ready within this after acceptance'),
+ ('delay.assign_seconds', '120', 'Rider should be assigned within this after READY'),
+ ('delay.pickup_seconds', '600', 'Pickup should happen within this after assignment'),
+ ('delay.transit_seconds', '1800', 'Delivery should happen within this after pickup'),
+ ('order.max_items', '50', 'Maximum lines in one order'),
+ ('payment.signature_tolerance_seconds', '300', 'Allowed webhook timestamp skew'),
+ ('rate.auth_per_minute', '60', 'Login and register calls per client address'),
+ ('rate.orders_per_minute', '120', 'Order creations per customer'),
+ ('rate.support_per_minute', '20', 'Support questions per user'),
+ ('rate.location_per_minute', '120', 'Location pings per rider'),
+ ('support.system_prompt', 'You are the support assistant for Tomato, a food delivery service. Answer the customer''s question in at most three short sentences. Always call a tool before answering, and state only facts that a tool returned. Never guess a status, time, rider or reason. If the tools do not contain the answer, say you do not have that information.', 'Instructions for the support model');
+
+INSERT INTO delay_reasons (code, ops_description, customer_message) VALUES
+ ('NONE', 'Within expected times', 'Your order is on schedule.'),
+ ('PAYMENT_PENDING', 'Payment has not succeeded', 'We are still waiting for your payment to be confirmed.'),
+ ('RESTAURANT_NOT_ACCEPTED', 'Restaurant slow to accept', 'The restaurant has not accepted your order yet.'),
+ ('KITCHEN_SLOW', 'Preparation exceeds target', 'The kitchen is taking longer than usual to prepare your food.'),
+ ('NO_RIDER_AVAILABLE', 'No rider could be offered the order', 'Your food is ready but no rider is free nearby yet.'),
+ ('RIDERS_NOT_RESPONDING', 'Offers made but none accepted', 'Your food is ready and we are still looking for a rider to accept it.'),
+ ('RIDER_SLOW_PICKUP', 'Assigned rider has not picked up', 'Your rider has not picked up the food yet.'),
+ ('TRANSIT_SLOW', 'Delivery leg exceeds target', 'The trip to you is taking longer than usual.'),
+ ('CANCELLED', 'Order cancelled', 'This order was cancelled.');
