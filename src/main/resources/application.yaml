@@ -48,3 +48,6 @@ tomato:
     api-key: ${ANTHROPIC_API_KEY:}
     model: ${SUPPORT_MODEL:claude-opus-5-6}
     timeout-seconds: ${SUPPORT_TIMEOUT_SECONDS:30}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}

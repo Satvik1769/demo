@@ -21,6 +21,7 @@ services:
       PAYMENT_WEBHOOK_SECRET: whsec_aiopen_r2_test
       JWT_SECRET: ${JWT_SECRET:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     depends_on:
       db:
         condition: service_healthy

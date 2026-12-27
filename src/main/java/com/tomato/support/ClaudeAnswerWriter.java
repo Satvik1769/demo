@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -29,7 +30,8 @@ import tools.jackson.databind.json.JsonMapper;
  * ask about anyone else's order. Any failure, refusal or ungrounded reply yields empty.
  */
 @Component
-public class ClaudeAnswerWriter implements AnswerWriter {
+@Order(1)
+public class ClaudeAnswerWriter implements ProviderAnswerWriter {
 
     private static final Logger log = LoggerFactory.getLogger(ClaudeAnswerWriter.class);
     private static final int MAX_TURNS = 3;
@@ -55,6 +57,16 @@ public class ClaudeAnswerWriter implements AnswerWriter {
         this.settings = settings;
         this.guard = guard;
         this.json = json;
+    }
+
+    @Override
+    public String provider() {
+        return "claude";
+    }
+
+    @Override
+    public boolean configured() {
+        return client != null;
     }
 
     @Override

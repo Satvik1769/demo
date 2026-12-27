@@ -30,7 +30,8 @@ import tools.jackson.databind.json.JsonMapper;
         "tomato.eval.enabled=true",
         "tomato.payment.webhook-secret=whsec_test",
         "tomato.settings.cache-ms=0",
-        "tomato.support.api-key="
+        "tomato.support.api-key=",
+        "tomato.support.openai.api-key="
 })
 abstract class ApiTestSupport {
 
