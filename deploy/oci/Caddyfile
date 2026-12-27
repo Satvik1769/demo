@@ -1,0 +1,6 @@
+{$SITE_DOMAIN} {
+	reverse_proxy app:8080 {
+		# send tracking events (SSE) as they happen
+		flush_interval -1
+	}
+}

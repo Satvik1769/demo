@@ -1,0 +1,33 @@
+# Production overrides for one VM (Oracle Cloud). See deploy/oci/README.md.
+#   docker compose -f docker-compose.yml -f docker-compose.oci.yml up -d --build
+services:
+  db:
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    restart: unless-stopped
+  app:
+    restart: unless-stopped
+    ports: !override
+      - "${APP_BIND:-0.0.0.0}:8080:8080"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  # HTTPS, only with a domain: add "--profile https"
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-}
+    volumes:
+      - ./deploy/oci/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+
+volumes:
+  pgdata:
+  caddy_data:
