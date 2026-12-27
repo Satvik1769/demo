@@ -25,7 +25,7 @@ Tests need a disposable database and Redis index: **they wipe both**.
 | `EVAL_ENABLED` | exposes `POST /api/eval/actors` (unauthenticated, test only) |
 | `ADMIN_EMAIL` `ADMIN_PASSWORD` | creates the admin account |
 | `ANTHROPIC_API_KEY` `SUPPORT_MODEL` | support answers from Claude |
-| `OPENAI_API_KEY` | support answers from OpenAI. Without either key, answers are rule-based. The `support.provider` setting (`auto`, `claude`, `openai`) chooses; `auto` prefers Claude. The OpenAI model is `support.openai_model` |
+| `OPENAI_API_KEY` | support answers from OpenAI. Without either key, answers are rule-based. The `support.provider` setting (`auto`, `claude`, `openai`) chooses; `auto` prefers OpenAI. The OpenAI model is `support.openai_model` |
 
 ## Modules
 

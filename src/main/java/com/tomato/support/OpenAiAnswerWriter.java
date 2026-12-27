@@ -23,7 +23,7 @@ import tools.jackson.databind.json.JsonMapper;
  * the model cannot ask about anyone else's order. Any failure or ungrounded reply yields empty.
  */
 @Component
-@Order(2)
+@Order(1)
 public class OpenAiAnswerWriter implements ProviderAnswerWriter {
 
     private static final Logger log = LoggerFactory.getLogger(OpenAiAnswerWriter.class);

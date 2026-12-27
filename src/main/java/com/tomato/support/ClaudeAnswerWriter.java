@@ -30,7 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
  * ask about anyone else's order. Any failure, refusal or ungrounded reply yields empty.
  */
 @Component
-@Order(1)
+@Order(2)
 public class ClaudeAnswerWriter implements ProviderAnswerWriter {
 
     private static final Logger log = LoggerFactory.getLogger(ClaudeAnswerWriter.class);
